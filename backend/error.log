@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 96, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 154, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 2685, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 1766, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 2740, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 1786, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 1265, in handle
+    await app(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 151, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 137, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 712, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\venv\Lib\site-packages\fastapi\routing.py", line 317, in serialize_response
+    raise ResponseValidationError(
+fastapi.exceptions.ResponseValidationError: 3 validation errors:
+  {'type': 'float_type', 'loc': ('response', 3, 'metrics', 'leaderboard'), 'msg': 'Input should be a valid number', 'input': [{'metrics': {'r2': 0.38625871038059134, 'rmse': 38021.322450484106}, 'algorithm': 'Linear Regression'}, {'metrics': {'r2': 0.36266590659088016, 'rmse': 38745.21928008734}, 'algorithm': 'Random Forest'}, {'metrics': {'r2': 0.35852304506820365, 'rmse': 38870.94303595581}, 'algorithm': 'LightGBM'}, {'metrics': {'r2': 0.35614335536956787, 'rmse': 38942.9761574536}, 'algorithm': 'XGBoost'}]}
+  {'type': 'float_type', 'loc': ('response', 4, 'metrics', 'leaderboard'), 'msg': 'Input should be a valid number', 'input': [{'metrics': {'r2': 0.38625871038059134, 'rmse': 38021.322450484106}, 'algorithm': 'Linear Regression'}, {'metrics': {'r2': 0.36266590659088016, 'rmse': 38745.21928008734}, 'algorithm': 'Random Forest'}, {'metrics': {'r2': 0.35852304506820365, 'rmse': 38870.94303595581}, 'algorithm': 'LightGBM'}, {'metrics': {'r2': 0.35614335536956787, 'rmse': 38942.9761574536}, 'algorithm': 'XGBoost'}]}
+  {'type': 'float_type', 'loc': ('response', 5, 'metrics', 'leaderboard'), 'msg': 'Input should be a valid number', 'input': [{'metrics': {'r2': 0.38625871038059134, 'rmse': 38021.322450484106}, 'algorithm': 'Linear Regression'}, {'metrics': {'r2': 0.36266590659088016, 'rmse': 38745.21928008734}, 'algorithm': 'Random Forest'}, {'metrics': {'r2': 0.35852304506820365, 'rmse': 38870.94303595581}, 'algorithm': 'LightGBM'}, {'metrics': {'r2': 0.35614335536956787, 'rmse': 38942.9761574536}, 'algorithm': 'XGBoost'}]}
+
+  File "C:\Users\HARSH\OneDrive\Desktop\AutoML Studio\backend\app\api\v1\models.py", line 44, in get_models
+    GET /api/v1/projects/{project_id}/models
